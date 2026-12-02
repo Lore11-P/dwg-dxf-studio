@@ -4,7 +4,20 @@ App desktop (Windows) per aprire disegni **DWG/DXF**, modificarli e convertirli 
 o **JPG**. Anteprima nella finestra, scelta della tavola (Model o layout di carta), formato pagina
 e risoluzione.
 
-## Installazione rapida (da GitHub)
+## Scarica l'exe (senza Python)
+
+Scarica **[DWG-DXF-Studio.exe](https://github.com/Lore11-P/dwg-dxf-studio/releases/latest/download/DWG-DXF-Studio.exe)**
+(fai doppio clic; niente Python, niente installazione). Dalla pagina
+[Releases](https://github.com/Lore11-P/dwg-dxf-studio/releases) trovi anche le versioni precedenti.
+
+È un eseguibile autonomo per **Windows 10/11 64-bit**. Al primo avvio si scompatta, quindi può
+metterci qualche secondo. Windows SmartScreen può chiedere conferma perché l'exe non è firmato:
+scegli **Ulteriori informazioni → Esegui comunque**.
+
+Per i **DWG** serve comunque **ODA File Converter** (gratuito, vedi sotto); i **DXF** si aprono
+senza installare altro.
+
+## Installazione da sorgente (con Python)
 
 Incolla nel terminale (PowerShell o Prompt dei comandi) questi comandi:
 
