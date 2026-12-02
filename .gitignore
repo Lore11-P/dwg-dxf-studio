@@ -1,3 +1,7 @@
 .venv/
 __pycache__/
 *.pyc
+third_party/libredwg/*.exe
+third_party/libredwg/*.dll
+build/
+dist/

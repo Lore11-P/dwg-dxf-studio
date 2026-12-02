@@ -14,8 +14,8 @@ Scarica **[DWG-DXF-Studio.exe](https://github.com/Lore11-P/dwg-dxf-studio/releas
 metterci qualche secondo. Windows SmartScreen può chiedere conferma perché l'exe non è firmato:
 scegli **Ulteriori informazioni → Esegui comunque**.
 
-Per i **DWG** serve comunque **ODA File Converter** (gratuito, vedi sotto); i **DXF** si aprono
-senza installare altro.
+I **DWG** si aprono senza installare nulla: il convertitore **LibreDWG** è incluso nell'exe.
+Per **salvare** in DWG serve ODA File Converter (opzionale, vedi sotto); in alternativa salva in DXF.
 
 ## Installazione da sorgente (con Python)
 
@@ -38,8 +38,8 @@ git clone https://github.com/Lore11-P/dwg-dxf-studio.git "$env:USERPROFILE\dwg-d
 ```
 
 Serve **Windows 10/11** e **Python 3.10 o successivo** (provato con 3.14). Se manca Python,
-l'installer te lo dice con il link per scaricarlo. Per leggere e scrivere i **DWG** serve anche
-**ODA File Converter** (gratuito): vedi più sotto.
+l'installer te lo dice con il link per scaricarlo. `installa.bat` scarica anche **LibreDWG**
+(GPLv3) per aprire i DWG; per salvarli in DWG serve **ODA File Converter** (opzionale).
 
 ## Installazione a mano
 
@@ -50,8 +50,9 @@ python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Le dipendenze sono ezdxf, PyMuPDF e Pillow. Se la cartella contiene già `.venv`, questo passo
-non serve.
+Le dipendenze sono ezdxf, PyMuPDF e Pillow; **LibreDWG** per leggere i DWG viene scaricato da
+`installa.bat` (o puoi lanciare `scarica_libredwg.py`). Se la cartella contiene già `.venv`,
+questo passo non serve.
 
 ## Avvio
 
@@ -103,21 +104,33 @@ Il pannello di destra modifica il disegno aperto, non solo l'esportazione.
 - **Elimina** (o tasto Canc) e **Ctrl+Z** per annullare tutto, comprese le modifiche ai layer.
   La cronologia è in memoria e si azzera cambiando tavola.
 - **Layer**: elenco con `[x]`/`[ ]` per accendere e spegnere, e colore del layer.
-- **Salva DXF…** / **Salva DWG…**: scrive una copia modificata. Il DWG richiede ODA File
-  Converter (lo stesso usato per aprirli). Il file originale non viene mai sovrascritto da solo.
+- **Salva DXF…** / **Salva DWG…**: scrive una copia modificata. Il salvataggio in DWG richiede
+  ODA File Converter (opzionale); senza ODA salva in DXF. Il file originale non viene mai
+  sovrascritto da solo.
 
 Le modifiche sono visualizzate dopo il rendering dell'anteprima: su disegni molto grandi
 (decine di migliaia di entità) l'aggiornamento richiede alcuni secondi.
 
 ## File DWG
 
-Su questo PC **ODA File Converter 27.10 è già installato**
-(`C:\Program Files\ODA\ODAFileConverter 27.10.0`), quindi i DWG si aprono direttamente.
-L'app lo trova anche quando il programma è installato in una cartella con il numero di versione.
+Per **aprire** i DWG non serve installare nulla: l'app usa **LibreDWG** (GPLv3), incluso
+nell'exe e scaricato da `installa.bat` quando usi i sorgenti. La conversione avviene in locale,
+senza servizi esterni.
 
-Su un altro PC va installato una volta: <https://www.opendesign.com/guestfiles/oda_file_converter>
-(versione Windows 64 bit, gratuito per uso non commerciale). Se manca, l'app lo segnala con il link.
-I **DXF** invece si aprono sempre, senza installare nulla.
+Per **salvare** in DWG serve invece **ODA File Converter** (gratuito per uso non commerciale):
+<https://www.opendesign.com/guestfiles/oda_file_converter> (Windows 64 bit). Senza ODA puoi
+salvare in **DXF**, che si apre sempre e non richiede nulla.
+
+I **DXF** si aprono e si salvano sempre, senza convertitori.
+
+## Licenze
+
+L'app include **GNU LibreDWG 0.15** (`dwg2dxf.exe` e DLL) per leggere i DWG, distribuito con
+licenza **GPLv3-or-later**: sorgente su
+<https://github.com/LibreDWG/libredwg/releases/tag/0.15>. Il testo completo è in
+`LICENSE-libredwg.txt`; l'app usa LibreDWG come programma separato. La DLL `libiconv-2.dll`
+è **LGPL-2.1-or-later** (`LICENSE-libiconv.txt`). Dettagli in `THIRD_PARTY_NOTICES.md`.
+Le altre dipendenze (ezdxf, PyMuPDF, Pillow) hanno licenze proprie.
 
 ## Prove
 
@@ -128,7 +141,8 @@ I **DXF** invece si aprono sempre, senza installare nulla.
 Genera un DXF di prova, lo riapre con la stessa catena usata dall'app e verifica
 esportazione PDF/PNG/JPG, monocromatica, selezione, trasformazioni, undo e salvataggio delle
 modifiche. `esempio.dxf` è una planimetria dimostrativa generata da `crea_esempio.py`;
-`esempio.dwg` è la stessa planimetria in DWG, usata per provare l'apertura dei DWG.
+`esempio.dwg` è la stessa planimetria in DWG, usata dal selftest per provare l'apertura con
+LibreDWG (e, se ODA è installato, anche la scrittura DWG).
 
 Per provare una cartella intera di file veri:
 
@@ -138,6 +152,18 @@ Per provare una cartella intera di file veri:
 
 Esporta ogni tavola di ogni DWG/DXF della cartella in PNG e PDF, stampando tempi ed errori
 (senza aprire la finestra).
+
+## Compilare l'exe
+
+Dopo `installa.bat` (che scarica anche LibreDWG):
+
+```
+.venv\Scripts\python.exe -m pip install pyinstaller
+.venv\Scripts\python.exe -m PyInstaller --noconfirm --clean DWG-DXF-Studio.spec
+```
+
+L'exe esce in `dist\DWG-DXF-Studio.exe`. Lo spec mette le DLL di LibreDWG accanto a
+`dwg2dxf.exe` e non usa UPX.
 
 ## Limiti noti
 

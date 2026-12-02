@@ -16,6 +16,7 @@ from tkinter import colorchooser, filedialog, messagebox, ttk
 
 import ezdxf
 import editor
+import libredwg
 import pymupdf
 from ezdxf import bbox
 from ezdxf.addons import odafc
@@ -46,7 +47,7 @@ ACI_COLORS = {
 
 
 def oda_available() -> bool:
-    """True se ODA File Converter è raggiungibile (anche in versioni con cartella versionata)."""
+    """True se ODA File Converter è raggiungibile: serve solo a salvare in DWG."""
     if odafc.is_installed():
         return True
     oda_dir = Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "ODA"
@@ -57,15 +58,29 @@ def oda_available() -> bool:
 
 
 def load_drawing(path) -> ezdxf.document.Drawing:
-    """Apre un DXF, oppure un DWG tramite ODA File Converter."""
-    if Path(path).suffix.lower() == ".dwg":
-        if not oda_available():
+    """Apre un DXF, oppure un DWG con LibreDWG (ODA solo come riserva)."""
+    path = Path(path)
+    if path.suffix.lower() == ".dwg":
+        doc, errors = None, []
+        if libredwg.available():
+            with tempfile.TemporaryDirectory(prefix="dwg2dxf_") as tmp:
+                try:
+                    dxf = libredwg.dwg_to_dxf(path, Path(tmp) / (path.stem + ".dxf"))
+                    doc = ezdxf.readfile(dxf)
+                except Exception as exc:
+                    errors.append(f"LibreDWG: {exc}")
+        if doc is None and oda_available():
+            try:
+                doc = odafc.readfile(str(path))
+            except Exception as exc:
+                errors.append(f"ODA: {exc}")
+        if doc is None:
+            detail = "\n\n".join(errors) or "Nessun convertitore DWG disponibile."
             raise RuntimeError(
-                "Per aprire i DWG serve ODA File Converter (gratuito).\n\n"
-                f"Scaricalo da {ODA_URL}, installalo e riapri l'app.\n"
-                "I file DXF funzionano subito, senza installare nulla."
+                "Impossibile aprire il DWG.\n\n"
+                f"{detail}\n\n"
+                "Prova a salvare il disegno in DXF e riaprilo."
             )
-        doc = odafc.readfile(str(path))
     else:
         doc = ezdxf.readfile(str(path))
     # ezdxf salta in silenzio le entità su layer mancanti: li ricreiamo.
@@ -877,8 +892,9 @@ class App:
             return
         if fmt == "dwg" and not oda_available():
             messagebox.showerror(
-                "DWG non disponibile",
-                "Per salvare in DWG serve ODA File Converter.\n"
+                "Salvataggio DWG non disponibile",
+                "Aprire i DWG non richiede installazioni, ma per salvare in DWG serve "
+                "ODA File Converter (gratuito).\n"
                 f"Scaricalo da {ODA_URL} oppure salva in DXF.",
             )
             return
@@ -1078,15 +1094,26 @@ def selftest() -> int:
     saved = load_drawing(out_dxf)
     assert saved.modelspace().query("TEXT")[0].dxf.text == "SALVATO", "DXF salvato non riletto"
 
-    # DWG: scrive un DWG con ODA e lo riapre (solo se ODA è installato)
+    # DWG: lettura con il convertitore incluso (nessuna installazione esterna)
+    sample = Path(__file__).resolve().parent / "esempio.dwg"
+    if getattr(sys, "frozen", False):
+        assert libredwg.available(), "LibreDWG non incluso nell'exe"
+        assert sample.is_file(), "esempio.dwg non incluso nell'exe"
+    if libredwg.available() and sample.is_file():
+        dwg_doc = ezdxf.readfile(libredwg.dwg_to_dxf(sample, tmp / "libredwg.dxf"))
+        assert has_content(dwg_doc, "Model"), "DWG di esempio letto vuoto"
+        export(dwg_doc, dwg_doc.modelspace(), tmp / "prova_dwg.png", fmt="png", dpi=120)
+        print("DWG: lettura con LibreDWG OK")
+
+    # DWG: scrive un DWG con ODA e lo riapre con LibreDWG (solo se ODA è installato)
     if oda_available():
         dwg = tmp / "prova.dwg"
         odafc.export_dwg(loaded, str(dwg))
         assert dwg.stat().st_size > 1000, "DWG non creato"
         dwg_doc = load_drawing(dwg)
         assert has_content(dwg_doc, "Model"), "DWG riletto vuoto"
-        export(dwg_doc, dwg_doc.modelspace(), tmp / "prova_dwg.png", fmt="png", dpi=120)
-        print("DWG: conversione e rilettura OK")
+        export(dwg_doc, dwg_doc.modelspace(), tmp / "prova_dwg_oda.png", fmt="png", dpi=120)
+        print("DWG: scrittura ODA e rilettura LibreDWG OK")
 
     print(f"selftest OK — file di prova in {tmp}")
     return 0

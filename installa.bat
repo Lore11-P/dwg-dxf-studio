@@ -28,6 +28,12 @@ echo Installo le dipendenze ...
 ".venv\Scripts\python.exe" -m pip install --disable-pip-version-check -r requirements.txt
 if errorlevel 1 goto errore
 
+if exist "third_party\libredwg\dwg2dxf.exe" if exist "third_party\libredwg\libredwg-0.dll" if exist "third_party\libredwg\libiconv-2.dll" goto libredwg
+echo Installo il convertitore DWG (LibreDWG, una volta sola) ...
+".venv\Scripts\python.exe" scarica_libredwg.py
+if errorlevel 1 goto errore
+:libredwg
+
 if /i "%~1"=="/noshortcut" goto avvio
 set "SCORC=S"
 set /p "SCORC=Creare la scorciatoia sul desktop? [S/n] "
