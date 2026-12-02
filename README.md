@@ -180,3 +180,5 @@ L'exe esce in `dist\DWG-DXF-Studio.exe`. Lo spec mette le DLL di LibreDWG accant
   utilizzabile e mostra "Rendering…", ma l'esportazione va attesa. Durante la scrittura di un
   file (un attimo in DXF, qualche secondo in DWG) non conviene modificare il disegno.
 - Con "Adatta al disegno" le immagini vengono limitate a 6000 px sul lato lungo.
+- DWG **R12 e precedenti**: in file con molti blocchi LibreDWG può perdere degli INSERT.
+  Se hai ODA installato, usa ODA per quel file; altrimenti esportalo in DXF da un altro CAD.

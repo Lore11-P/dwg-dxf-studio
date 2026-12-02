@@ -66,6 +66,7 @@ def load_drawing(path) -> ezdxf.document.Drawing:
             with tempfile.TemporaryDirectory(prefix="dwg2dxf_") as tmp:
                 try:
                     dxf = libredwg.dwg_to_dxf(path, Path(tmp) / (path.stem + ".dxf"))
+                    # niente audit(): su alcuni DWG elimina le quote con vincoli dinamici
                     doc = ezdxf.readfile(dxf)
                 except Exception as exc:
                     errors.append(f"LibreDWG: {exc}")
