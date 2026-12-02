@@ -7,7 +7,8 @@ against or load LibreDWG in-process.
 ## GNU LibreDWG 0.15
 
 - Files: `third_party/libredwg/dwg2dxf.exe`, `third_party/libredwg/libredwg-0.dll`
-- License: **GPL-3.0-or-later**. Full text: [`LICENSE-libredwg.txt`](LICENSE-libredwg.txt)
+- License: **GPL-3.0-or-later**. Full text:
+  [`third_party/licenses/GPL-3.0-or-later.txt`](third_party/licenses/GPL-3.0-or-later.txt)
 - Project: <https://www.gnu.org/software/libredwg/>
 - Exact version/source: <https://github.com/LibreDWG/libredwg/releases/tag/0.15>
   (source tarball: <https://ftp.gnu.org/gnu/libredwg/libredwg-0.15.tar.xz>)
@@ -23,7 +24,8 @@ against or load LibreDWG in-process.
 ## GNU libiconv (libiconv-2.dll)
 
 - File: `third_party/libredwg/libiconv-2.dll`
-- License: **LGPL-2.1-or-later**. Full text: [`LICENSE-libiconv.txt`](LICENSE-libiconv.txt)
+- License: **LGPL-2.1-or-later**. Full text:
+  [`third_party/licenses/LGPL-2.1-or-later.txt`](third_party/licenses/LGPL-2.1-or-later.txt)
 - Project: <https://www.gnu.org/software/libiconv/>
 - Source: <https://ftp.gnu.org/gnu/libiconv/> (version as bundled in the LibreDWG 0.15 win64 build)
 - Shipped file SHA-256:

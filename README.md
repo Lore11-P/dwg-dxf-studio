@@ -128,8 +128,9 @@ I **DXF** si aprono e si salvano sempre, senza convertitori.
 L'app include **GNU LibreDWG 0.15** (`dwg2dxf.exe` e DLL) per leggere i DWG, distribuito con
 licenza **GPLv3-or-later**: sorgente su
 <https://github.com/LibreDWG/libredwg/releases/tag/0.15>. Il testo completo è in
-`LICENSE-libredwg.txt`; l'app usa LibreDWG come programma separato. La DLL `libiconv-2.dll`
-è **LGPL-2.1-or-later** (`LICENSE-libiconv.txt`). Dettagli in `THIRD_PARTY_NOTICES.md`.
+`third_party/licenses/GPL-3.0-or-later.txt`; l'app usa LibreDWG come programma separato.
+La DLL `libiconv-2.dll` è **LGPL-2.1-or-later**
+(`third_party/licenses/LGPL-2.1-or-later.txt`). Dettagli in `THIRD_PARTY_NOTICES.md`.
 Le altre dipendenze (ezdxf, PyMuPDF, Pillow) hanno licenze proprie.
 
 ## Prove

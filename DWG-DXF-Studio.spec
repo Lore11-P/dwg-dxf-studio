@@ -7,8 +7,7 @@ a = Analysis(
     binaries=[("third_party/libredwg/dwg2dxf.exe", "libredwg")],
     datas=[
         ("esempio.dwg", "."),
-        ("LICENSE-libredwg.txt", "."),
-        ("LICENSE-libiconv.txt", "."),
+        ("third_party/licenses", "third_party/licenses"),
         ("THIRD_PARTY_NOTICES.md", "."),
     ],
     hiddenimports=[],
