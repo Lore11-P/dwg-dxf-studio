@@ -17,6 +17,10 @@ scegli **Ulteriori informazioni → Esegui comunque**.
 I **DWG** si aprono senza installare nulla: il convertitore **LibreDWG** è incluso nell'exe.
 Per **salvare** in DWG serve ODA File Converter (opzionale, vedi sotto); in alternativa salva in DXF.
 
+L'exe contiene già LibreDWG: non serve scaricarlo a parte. Se vuoi i binari separati, sono
+allegati alla release:
+[libredwg-0.15-win64.zip](https://github.com/Lore11-P/dwg-dxf-studio/releases/latest/download/libredwg-0.15-win64.zip).
+
 ## Installazione da sorgente (con Python)
 
 Incolla nel terminale (PowerShell o Prompt dei comandi) questi comandi:
